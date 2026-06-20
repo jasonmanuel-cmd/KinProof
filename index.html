@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KinProof | Family AI Scam Protection for Parents & Grandparents</title>
+  <meta name="description" content="KinProof helps families protect parents and grandparents from AI voice scams, fake bank calls, and urgent money requests with a simple safe-code plan." />
+  <link rel="icon" href="brand/kinproof-icon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --navy: #18324f;
+      --navy-2: #254764;
+      --cream: #fff7ec;
+      --cream-2: #fffaf3;
+      --paper: #ffffff;
+      --teal: #2d9c8c;
+      --teal-dark: #17786b;
+      --gold: #f5b84b;
+      --rose: #e97979;
+      --ink: #18212b;
+      --muted: #617080;
+      --line: rgba(24, 50, 79, 0.13);
+      --shadow: 0 24px 70px rgba(24, 50, 79, 0.16);
+      --soft-shadow: 0 14px 38px rgba(24, 50, 79, 0.09);
+      --radius-xl: 34px;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(245, 184, 75, 0.25), transparent 32rem),
+        radial-gradient(circle at 85% 12%, rgba(45, 156, 140, 0.17), transparent 28rem),
+        linear-gradient(180deg, #fff8ee 0%, #fffdf8 42%, #f4fbf9 100%);
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    img, svg { max-width: 100%; display: block; }
+
+    .container { width: min(var(--max), calc(100% - 36px)); margin: 0 auto; }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 12px;
+      background: var(--navy);
+      color: white;
+      padding: 12px 16px;
+      border-radius: 12px;
+      z-index: 1000;
+    }
+    .skip-link:focus { left: 12px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      background: rgba(255, 250, 243, 0.86);
+      border-bottom: 1px solid rgba(24, 50, 79, 0.08);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+      font-size: 1.08rem;
+    }
+
+    .logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 24px rgba(45, 156, 140, 0.18);
+      flex: none;
+      overflow: hidden;
+      background: var(--cream);
+    }
+
+    .logo img { width: 46px; height: 46px; object-fit: cover; }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      color: var(--navy-2);
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .nav-links a { opacity: 0.9; }
+    .nav-links a:hover { opacity: 1; color: var(--teal-dark); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font-weight: 850;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      min-height: 48px;
+      text-align: center;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      color: white;
+      box-shadow: 0 16px 30px rgba(45, 156, 140, 0.25);
+    }
+    .btn-primary:hover { box-shadow: 0 20px 40px rgba(45, 156, 140, 0.32); }
+    .btn-secondary {
+      background: #fff;
+      color: var(--navy);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 26px rgba(24, 50, 79, 0.08);
+    }
+    .btn-ghost {
+      color: var(--navy);
+      background: rgba(255,255,255,0.62);
+      border: 1px solid var(--line);
+    }
+
+    .hero {
+      padding: 70px 0 42px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.04fr 0.96fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 24px rgba(24, 50, 79, 0.06);
+      color: var(--navy-2);
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--rose);
+      box-shadow: 0 0 0 7px rgba(233, 121, 121, 0.15);
+    }
+
+    h1, h2, h3 { margin: 0; line-height: 1.05; color: var(--navy); letter-spacing: -0.055em; }
+    h1 {
+      margin-top: 20px;
+      font-size: clamp(2.55rem, 6.6vw, 5.65rem);
+      max-width: 780px;
+    }
+    h2 { font-size: clamp(2rem, 4vw, 3.4rem); }
+    h3 { font-size: 1.35rem; letter-spacing: -0.035em; }
+    p { margin: 0; }
+
+    .hero-sub {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: clamp(1.08rem, 2vw, 1.28rem);
+      max-width: 660px;
+    }
+
+    .hero-sub strong { color: var(--navy); }
+
+    .hero-ctas {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .comfort-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 28px;
+      max-width: 710px;
+    }
+
+    .comfort-card {
+      background: rgba(255,255,255,0.67);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+      color: var(--navy-2);
+      font-size: 0.92rem;
+      font-weight: 750;
+    }
+    .comfort-card span { display: block; color: var(--teal-dark); font-size: 1.15rem; margin-bottom: 2px; }
+
+    .hero-panel {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,250,243,0.94));
+      border: 1px solid rgba(24, 50, 79, 0.11);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      inset: -18px -22px auto auto;
+      width: 160px;
+      height: 160px;
+      border-radius: 999px;
+      background: rgba(245, 184, 75, 0.28);
+      filter: blur(4px);
+      z-index: -1;
+    }
+
+    .family-card {
+      border-radius: 28px;
+      overflow: hidden;
+      background: #fdf2df;
+      border: 1px solid rgba(24, 50, 79, 0.09);
+    }
+
+    .family-illustration {
+      min-height: 310px;
+      background:
+        radial-gradient(circle at 25% 22%, rgba(255,255,255,0.9) 0 8%, transparent 8.5%),
+        radial-gradient(circle at 72% 18%, rgba(255,255,255,0.8) 0 6%, transparent 6.5%),
+        linear-gradient(135deg, #fae5c9, #d8f4ed);
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+    }
+
+    .phone-mock {
+      width: min(330px, 88%);
+      border-radius: 32px;
+      background: #fff;
+      border: 10px solid var(--navy);
+      box-shadow: 0 26px 55px rgba(24, 50, 79, 0.25);
+      padding: 18px;
+      transform: rotate(-2deg);
+    }
+
+    .call-top { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      width: 54px; height: 54px; border-radius: 18px;
+      background: linear-gradient(135deg, #ffd59b, #ff9e9e);
+      display: grid; place-items: center;
+      color: var(--navy); font-weight: 900;
+    }
+    .call-lines { flex: 1; }
+    .line { height: 10px; border-radius: 999px; background: #e7edf1; margin: 7px 0; }
+    .line.short { width: 64%; }
+    .warning-box {
+      margin-top: 18px;
+      border-radius: 18px;
+      background: #fff8ed;
+      border: 1px solid #f3d5a3;
+      padding: 14px;
+      color: var(--navy-2);
+      font-weight: 750;
+    }
+    .safe-word-box {
+      margin-top: 13px;
+      background: #ecfbf7;
+      border: 1px solid rgba(45,156,140,0.22);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      color: var(--teal-dark);
+      font-weight: 900;
+    }
+
+    .panel-caption {
+      padding: 20px 4px 4px;
+      display: grid;
+      gap: 12px;
+    }
+    .mini-quote {
+      padding: 16px;
+      border-radius: 20px;
+      background: #fff;
+      color: var(--navy-2);
+      font-weight: 760;
+      border: 1px solid var(--line);
+    }
+    .mini-quote em { color: var(--muted); font-style: normal; font-weight: 650; }
+
+    .source-strip {
+      padding: 16px 0 48px;
+    }
+    .source-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .source-item {
+      background: rgba(255,255,255,0.66);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 15px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .source-item strong { display: block; color: var(--navy); font-size: 1rem; margin-bottom: 2px; }
+
+    section { padding: 72px 0; }
+    .section-head { max-width: 790px; margin: 0 auto 32px; text-align: center; }
+    .section-head p { margin-top: 15px; color: var(--muted); font-size: 1.08rem; }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: rgba(255,255,255,0.76);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--soft-shadow);
+    }
+    .icon {
+      width: 48px; height: 48px; border-radius: 16px;
+      display: grid; place-items: center;
+      background: #e9faf5;
+      color: var(--teal-dark);
+      margin-bottom: 15px;
+    }
+    .card p { color: var(--muted); margin-top: 10px; }
+
+    .warm-band {
+      background: linear-gradient(135deg, var(--navy), #254e6b);
+      color: white;
+      border-radius: var(--radius-xl);
+      padding: clamp(28px, 5vw, 54px);
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    .warm-band::after {
+      content: "";
+      position: absolute;
+      right: -120px; bottom: -160px;
+      width: 360px; height: 360px;
+      background: rgba(245, 184, 75, 0.24);
+      border-radius: 999px;
+    }
+    .warm-band h2, .warm-band h3 { color: white; }
+    .warm-band p { color: rgba(255,255,255,0.78); margin-top: 14px; }
+    .check-list { display: grid; gap: 12px; position: relative; z-index: 1; }
+    .check {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 18px;
+      padding: 14px;
+    }
+    .check b { color: white; }
+    .check span:first-child {
+      flex: none; width: 24px; height: 24px; border-radius: 999px;
+      background: var(--gold); color: var(--navy); display: grid; place-items: center; font-weight: 900;
+    }
+    .check small { display: block; color: rgba(255,255,255,0.72); margin-top: 2px; }
+
+    .quiz-wrap {
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      gap: 26px;
+      align-items: start;
+    }
+    .quiz-side {
+      position: sticky;
+      top: 94px;
+    }
+    .quiz-card {
+      background: #fff;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .quiz-header {
+      padding: 24px;
+      background: linear-gradient(135deg, #effbf8, #fff8ec);
+      border-bottom: 1px solid var(--line);
+    }
+    .progress {
+      margin-top: 14px;
+      height: 10px;
+      border-radius: 999px;
+      background: #e6edf0;
+      overflow: hidden;
+    }
+    .progress-bar {
+      width: 20%; height: 100%; background: linear-gradient(90deg, var(--teal), var(--gold)); border-radius: inherit;
+      transition: width 0.25s ease;
+    }
+    .quiz-body { padding: 26px; }
+    .step { display: none; }
+    .step.active { display: block; animation: fade 0.22s ease; }
+    @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .step h3 { font-size: 1.75rem; }
+    .step p { color: var(--muted); margin-top: 8px; }
+
+    .options { display: grid; gap: 12px; margin-top: 22px; }
+    .option {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      color: var(--navy);
+      font-weight: 850;
+      transition: border 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    }
+    .option:hover { transform: translateY(-1px); border-color: rgba(45,156,140,0.42); background: #f6fffc; }
+    .option.selected { border-color: var(--teal); background: #effbf8; }
+    .option small { display: block; color: var(--muted); font-weight: 650; margin-top: 3px; }
+    .option .arrow { color: var(--teal-dark); font-weight: 900; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+    label { display: grid; gap: 7px; color: var(--navy); font-weight: 800; font-size: 0.94rem; }
+    input, select, textarea {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      border-radius: 14px;
+      padding: 13px 14px;
+      color: var(--ink);
+      outline: none;
+    }
+    textarea { min-height: 92px; resize: vertical; grid-column: 1 / -1; }
+    input:focus, select:focus, textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 4px rgba(45,156,140,0.12); }
+    .quiz-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; }
+    .result-box {
+      display: none;
+      margin-top: 20px;
+      padding: 18px;
+      background: #f5fffc;
+      border: 1px solid rgba(45,156,140,0.22);
+      border-radius: 20px;
+    }
+    .result-box.show { display: block; }
+    .result-box h4 { margin: 0 0 8px; color: var(--navy); font-size: 1.2rem; }
+    .result-box ul { margin: 12px 0 0; padding-left: 19px; color: var(--muted); }
+    .privacy-note {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      background: #fff8ed;
+      border: 1px solid #f0d6aa;
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      counter-reset: time;
+    }
+    .time-card {
+      position: relative;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--soft-shadow);
+      overflow: hidden;
+    }
+    .time-card::before {
+      counter-increment: time;
+      content: counter(time);
+      position: absolute;
+      right: 16px;
+      top: 12px;
+      font-size: 3.2rem;
+      line-height: 1;
+      color: rgba(45,156,140,0.10);
+      font-weight: 1000;
+    }
+    .time-card b { color: var(--teal-dark); }
+    .time-card p { color: var(--muted); margin-top: 10px; }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+    .price-card {
+      position: relative;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 25px;
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .price-card.featured {
+      transform: translateY(-10px);
+      border: 2px solid rgba(45,156,140,0.45);
+      box-shadow: var(--shadow);
+    }
+    .badge {
+      display: inline-flex;
+      align-self: flex-start;
+      margin-bottom: 12px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: #e9faf5;
+      color: var(--teal-dark);
+      font-weight: 900;
+      font-size: 0.82rem;
+    }
+    .price {
+      font-size: 2.8rem;
+      color: var(--navy);
+      font-weight: 1000;
+      letter-spacing: -0.06em;
+      margin-top: 16px;
+    }
+    .price small { font-size: 0.95rem; color: var(--muted); letter-spacing: 0; font-weight: 750; }
+    .features { list-style: none; padding: 0; margin: 22px 0; display: grid; gap: 11px; color: var(--muted); }
+    .features li { display: flex; gap: 10px; align-items: flex-start; }
+    .features li::before { content: "✓"; color: var(--teal-dark); font-weight: 1000; }
+    .price-card .btn { margin-top: auto; }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .quote-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--soft-shadow);
+    }
+    .quote-card p { color: var(--navy-2); font-size: 1.06rem; font-weight: 750; }
+    .quote-card footer { margin-top: 16px; color: var(--muted); font-weight: 750; }
+    .placeholder { border-style: dashed; background: rgba(255,255,255,0.5); }
+
+    .faq {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+    details {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: 0 10px 26px rgba(24,50,79,0.05);
+    }
+    summary {
+      cursor: pointer;
+      color: var(--navy);
+      font-weight: 900;
+      font-size: 1.04rem;
+    }
+    details p { margin-top: 12px; color: var(--muted); }
+
+    .final-cta {
+      text-align: center;
+      background: linear-gradient(135deg, #fff, #effbf8);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: clamp(30px, 6vw, 62px);
+      box-shadow: var(--shadow);
+    }
+    .final-cta p { color: var(--muted); margin: 16px auto 0; max-width: 720px; font-size: 1.1rem; }
+    .final-cta .hero-ctas { justify-content: center; }
+
+    footer.site-footer {
+      padding: 38px 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+    }
+    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .footer-links a { color: var(--navy-2); font-weight: 750; }
+
+    .sticky-mobile {
+      display: none;
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 120;
+      background: rgba(255,255,255,0.94);
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 48px rgba(24,50,79,0.2);
+      border-radius: 999px;
+      padding: 8px;
+      gap: 8px;
+      backdrop-filter: blur(18px);
+    }
+    .sticky-mobile .btn { flex: 1; padding: 12px 10px; min-height: 44px; font-size: 0.9rem; }
+
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .hero-grid, .warm-band, .quiz-wrap, .proof-grid { grid-template-columns: 1fr; }
+      .quiz-side { position: static; }
+      .source-grid, .timeline { grid-template-columns: repeat(2, 1fr); }
+      .cards-3, .pricing { grid-template-columns: 1fr; }
+      .price-card.featured { transform: none; }
+      section { padding: 56px 0; }
+    }
+
+    @media (max-width: 640px) {
+      .container { width: min(100% - 24px, var(--max)); }
+      .hero { padding-top: 44px; }
+      .comfort-row, .source-grid, .timeline, .form-grid { grid-template-columns: 1fr; }
+      .hero-ctas .btn { width: 100%; }
+      .hero-panel { padding: 14px; border-radius: 26px; }
+      .phone-mock { width: 96%; }
+      .family-illustration { min-height: 260px; padding: 18px; }
+      .quiz-body, .quiz-header { padding: 20px; }
+      .sticky-mobile { display: flex; }
+      body { padding-bottom: 78px; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header>
+    <div class="container nav" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="KinProof home">
+        <span class="logo" aria-hidden="true"><img src="brand/kinproof-icon.svg" alt="" /></span>
+        <span>KinProof</span>
+      </a>
+      <nav class="nav-links" aria-label="Site links">
+        <a href="#how">How it works</a>
+        <a href="#risk-check">Risk check</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-primary" href="#risk-check">Start free risk check</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill"><span class="pulse-dot" aria-hidden="true"></span> Trust the code. Protect the call.</div>
+          <h1>Give your family a calm plan before a scammer creates panic.</h1>
+          <p class="hero-sub">For families with aging parents and grandparents: AI voice scams, fake bank calls, and “grandchild in trouble” emergencies are designed to make older loved ones act fast. <strong>KinProof</strong> helps you set up a simple 30-minute protection plan they can actually remember.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#risk-check">Take the 60-second risk check</a>
+            <a class="btn btn-secondary" href="#pricing">Book a family setup</a>
+          </div>
+          <div class="comfort-row" aria-label="Trust highlights">
+            <div class="comfort-card"><span>30 min</span> Guided Zoom setup</div>
+            <div class="comfort-card"><span>Privacy-first</span> We do not store safe words</div>
+            <div class="comfort-card"><span>Human</span> Warm help, no tech shame</div>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Family scam protection preview">
+          <div class="family-card">
+            <div class="family-illustration">
+              <div class="phone-mock" aria-hidden="true">
+                <div class="call-top">
+                  <div class="avatar">M</div>
+                  <div class="call-lines">
+                    <div class="line"></div>
+                    <div class="line short"></div>
+                  </div>
+                </div>
+                <div class="warning-box">“Grandma, it’s me. I’m in trouble. Please don’t tell anyone…”</div>
+                <div class="safe-word-box"><span>Ask:</span><span>“What’s our safe word?”</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="panel-caption">
+            <div class="mini-quote">The voice is not the proof. Your family code is. <em>Hang up, verify, then act.</em></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="source-strip">
+      <div class="container source-grid">
+        <div class="source-item"><strong>FTC guidance</strong> Do not trust a familiar voice alone. Call back directly.</div>
+        <div class="source-item"><strong>FBI IC3 reports</strong> Older adults report billions in annual fraud losses.</div>
+        <div class="source-item"><strong>Family safe word</strong> A private phrase breaks the urgency script.</div>
+        <div class="source-item"><strong>Phone settings</strong> Reduce unknown calls and suspicious texts.</div>
+      </div>
+    </div>
+
+    <section id="how">
+      <div class="container">
+        <div class="section-head">
+          <h2>Protection that feels simple, not scary.</h2>
+          <p>Most families do not need complicated software. They need one calm routine everyone agrees to before an emergency call happens.</p>
+        </div>
+        <div class="cards-3">
+          <article class="card">
+            <div class="icon" aria-hidden="true">♡</div>
+            <h3>We start with empathy</h3>
+            <p>No blaming, no shaming, no “you should know better.” We explain how scams use urgency and emotion against good people.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">🔐</div>
+            <h3>We create verification rules</h3>
+            <p>Your family chooses a private safe word and a callback rule that says: hang up and call the saved number.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">☎</div>
+            <h3>We reduce the noise</h3>
+            <p>We walk through spam-call filters, unknown-caller settings, contact favorites, voicemail tips, and privacy opt-out basics.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container warm-band">
+        <div>
+          <h2>The scammer’s weapon is panic. Your family’s weapon is a script.</h2>
+          <p>When a call sounds real, people freeze. A written family plan gives your loved one something to follow when emotions are high.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#risk-check">Build my family plan</a>
+            <a class="btn btn-ghost" href="#session">See the 30-minute session</a>
+          </div>
+        </div>
+        <div class="check-list" aria-label="Protection checklist">
+          <div class="check"><span>1</span><div><b>“What’s the safe word?”</b><small>If they cannot say it, do not continue.</small></div></div>
+          <div class="check"><span>2</span><div><b>Hang up and call back</b><small>Use the saved number, never a number the caller gives.</small></div></div>
+          <div class="check"><span>3</span><div><b>Never pay from pressure</b><small>No gift cards, crypto, wires, or bank transfers from an urgent call.</small></div></div>
+          <div class="check"><span>4</span><div><b>Report and recover</b><small>Know who to call if something feels wrong.</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="risk-check">
+      <div class="container quiz-wrap">
+        <aside class="quiz-side">
+          <div class="section-head" style="text-align:left;margin:0;">
+            <h2>Start with a free family risk check.</h2>
+            <p>Answer a few quick questions and we’ll recommend the right KinProof setup. No scare tactics. No obligation.</p>
+          </div>
+          <div class="privacy-note"><strong>Privacy promise:</strong> Do not type your safe word here. We recommend you create it privately during the family session.</div>
+        </aside>
+
+        <div class="quiz-card" role="form" aria-label="Family risk check form">
+          <div class="quiz-header">
+            <strong id="stepLabel">Step 1 of 5</strong>
+            <div class="progress" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+          </div>
+          <div class="quiz-body">
+            <div class="step active" data-step="1">
+              <h3>Who are you protecting?</h3>
+              <p>This helps us tailor the session language and checklist.</p>
+              <div class="options" data-key="protecting">
+                <button class="option" data-value="Parent"><span>My parent or in-law<small>Mom, Dad, step-parent, or in-law</small></span><span class="arrow">→</span></button>
+                <button class="option" data-value="Grandparent"><span>My grandparent<small>Grandma, Grandpa, Nana, Papa</small></span><span class="arrow">→</span></button>
+                <button class="option" data-value="Couple"><span>An older couple<small>Two loved ones in the same home</small></span><span class="arrow">→</span></button>
+                <button class="option" data-value="Myself"><span>Myself<small>I want my own protection plan</small></span><span class="arrow">→</span></button>
+              </div>
+            </div>
+
+            <div class="step" data-step="2">
+              <h3>What worries you most?</h3>
+              <p>Pick the scenario that feels most urgent right now.</p>
+              <div class="options" data-key="worry">
+                <button class="option" data-value="AI voice family emergency"><span>AI voice family emergency<small>“It sounds like my child/grandchild needs help.”</small></span><span class="arrow">→</span></button>
+                <button class="option" data-value="Fake bank or government call"><span>Fake bank or government call<small>Bank, IRS, Social Security, Medicare, police</small></span><span class="arrow">→</span></button>
+                <button class="option" data-value="Tech support scam"><span>Tech-support scam<small>Pop-ups, Microsoft/Apple/Amazon calls</small></span><span class="arrow">→</span></button>
+                <button class="option" data-value="All of the above"><span>All of the above<small>I want the full family safety setup</small></span><span class="arrow">→</span></button>
+              </div>
+            </div>
+
+            <div class="step" data-step="3">
+              <h3>Do they already have a family safe word?</h3>
+              <p>A safe word is one of the simplest ways to verify a real emergency.</p>
+              <div class="options" data-key="safeWord">
+                <button class="option" data-value="No"><span>No, not yet<small>We need to create one together</small></span><span class="arrow">→</span></button>
+                <button class="option" data-value="Yes but informal"><span>Sort of<small>We have one, but no clear rules</small></span><span class="arrow">→</span></button>
+                <button class="option" data-value="Yes"><span>Yes<small>We have a safe word and callback rule</small></span><span class="arrow">→</span></button>
+                <button class="option" data-value="Not sure"><span>Not sure<small>I need help checking</small></span><span class="arrow">→</span></button>
+              </div>
+            </div>
+
+            <div class="step" data-step="4">
+              <h3>Which phone do they use?</h3>
+              <p>We can guide common spam-call and text-filter settings.</p>
+              <div class="options" data-key="phone">
+                <button class="option" data-value="iPhone"><span>iPhone<small>Apple phone</small></span><span class="arrow">→</span></button>
+                <button class="option" data-value="Android"><span>Android<small>Samsung, Google Pixel, Motorola, etc.</small></span><span class="arrow">→</span></button>
+                <button class="option" data-value="Landline"><span>Landline<small>Home phone or cable phone</small></span><span class="arrow">→</span></button>
+                <button class="option" data-value="Not sure"><span>Not sure<small>We’ll figure it out on the session</small></span><span class="arrow">→</span></button>
+              </div>
+            </div>
+
+            <div class="step" data-step="5">
+              <h3>Where should we send your recommendation?</h3>
+              <p>We’ll prepare a simple next-step plan. This demo form opens your email app; connect it to Stripe/Calendly when ready.</p>
+              <div class="form-grid">
+                <label>First name
+                  <input id="firstName" type="text" placeholder="Alex" autocomplete="given-name" />
+                </label>
+                <label>Email
+                  <input id="email" type="email" placeholder="you@example.com" autocomplete="email" />
+                </label>
+                <label>Preferred setup
+                  <select id="preferred">
+                    <option value="Soon">As soon as possible</option>
+                    <option value="This week">This week</option>
+                    <option value="Just researching">Just researching</option>
+                  </select>
+                </label>
+                <label>ZIP code
+                  <input id="zip" type="text" placeholder="Optional" inputmode="numeric" />
+                </label>
+                <textarea id="notes" placeholder="Optional: Anything we should know? Example: Dad answers every unknown call, Mom uses an iPhone, Grandma has a landline."></textarea>
+              </div>
+              <div class="result-box" id="resultBox" aria-live="polite"></div>
+            </div>
+
+            <div class="quiz-nav">
+              <button class="btn btn-secondary" id="backBtn" type="button">Back</button>
+              <button class="btn btn-primary" id="nextBtn" type="button">Next</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="session">
+      <div class="container">
+        <div class="section-head">
+          <h2>What happens in the 30-minute family setup?</h2>
+          <p>Clear, calm, and practical. We end with a printable plan your loved one can keep by the phone.</p>
+        </div>
+        <div class="timeline">
+          <article class="time-card"><b>Minutes 0–5</b><h3>Explain the threat</h3><p>We show why familiar voices and urgent stories can no longer be trusted by themselves.</p></article>
+          <article class="time-card"><b>Minutes 5–10</b><h3>Create the safe word</h3><p>Your family chooses a private phrase and practices exactly when to ask for it.</p></article>
+          <article class="time-card"><b>Minutes 10–22</b><h3>Lock down the phone</h3><p>We guide spam filters, unknown-caller settings, key contacts, and voicemail safety.</p></article>
+          <article class="time-card"><b>Minutes 22–30</b><h3>Finalize the plan</h3><p>You receive a simple family checklist, reporting links, and follow-up recommendations.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <h2>Choose the level of protection your family needs.</h2>
+          <p>Start small or go deeper. Every package is designed for normal families, not cybersecurity experts.</p>
+        </div>
+        <div class="pricing">
+          <article class="price-card">
+            <span class="badge">Quick start</span>
+            <h3>KinProof Family Plan</h3>
+            <p style="color:var(--muted);margin-top:8px;">The core 30-minute protection plan.</p>
+            <div class="price">$129</div>
+            <ul class="features">
+              <li>Family safe-word setup</li>
+              <li>Emergency callback rule</li>
+              <li>AI voice scam education</li>
+              <li>Printable family scam plan</li>
+              <li>FTC/FBI reporting links</li>
+            </ul>
+            <a class="btn btn-secondary" href="#pay-family">Book this setup</a>
+          </article>
+
+          <article class="price-card featured">
+            <span class="badge">Most families choose this</span>
+            <h3>Phone Lockdown</h3>
+            <p style="color:var(--muted);margin-top:8px;">Core plan plus guided phone protection.</p>
+            <div class="price">$199</div>
+            <ul class="features">
+              <li>Everything in the KinProof Family Plan</li>
+              <li>iPhone/Android spam-call settings</li>
+              <li>Unknown caller/text filtering</li>
+              <li>Contact favorites and emergency contacts</li>
+              <li>Carrier scam-blocking checklist</li>
+            </ul>
+            <a class="btn btn-primary" href="#pay-phone">Book this setup</a>
+          </article>
+
+          <article class="price-card">
+            <span class="badge">Deep clean</span>
+            <h3>Privacy Cleanup</h3>
+            <p style="color:var(--muted);margin-top:8px;">For families worried about public data exposure.</p>
+            <div class="price">$399</div>
+            <ul class="features">
+              <li>Everything in Phone Lockdown</li>
+              <li>People-search opt-out guidance</li>
+              <li>Social profile privacy review</li>
+              <li>Credit freeze checklist</li>
+              <li>30-day follow-up checklist</li>
+            </ul>
+            <a class="btn btn-secondary" href="#pay-privacy">Book this setup</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking-flow">
+      <div class="container">
+        <div class="section-head">
+          <h2>Simple checkout. Easy scheduling.</h2>
+          <p>Families pay securely with Square, then choose a time on Jason’s Google Calendar appointment schedule.</p>
+        </div>
+        <div class="cards-3">
+          <article class="card">
+            <div class="icon" aria-hidden="true">1</div>
+            <h3>Pay securely with Square</h3>
+            <p>Choose the session that fits your family. Square handles the card payment and sends a receipt.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">2</div>
+            <h3>Book on Google Calendar</h3>
+            <p>After payment, pick your Zoom setup time on Jason’s Google Calendar appointment page.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">3</div>
+            <h3>Receive your prep checklist</h3>
+            <p>We send the family prep checklist, Zoom details, and what to have ready before the session.</p>
+          </article>
+        </div>
+        <div class="hero-ctas" style="justify-content:center;margin-top:24px;">
+          <a class="btn btn-primary" href="#pricing">Choose a package</a>
+          <a class="btn btn-secondary" href="#book-calendar">Already paid? Book Jason’s calendar</a>
+        </div>
+        <div class="privacy-note" style="margin-top:18px;">
+          <strong>Launch setup needed:</strong> Replace the placeholder Square and Google Calendar links inside the site’s JavaScript config after you create them. Search for <code>SQUARE_LINKS</code> and <code>GOOGLE_APPOINTMENT_LINK</code> in <code>index.html</code>. In Square, set each payment link’s confirmation/redirect button to your Google Calendar appointment schedule when possible.
+        </div>
+      </div>
+    </section>
+
+    <section id="proof">
+      <div class="container">
+        <div class="section-head">
+          <h2>Built around trust, not tricks.</h2>
+          <p>This page uses conversion psychology ethically: empathy, clarity, social proof once earned, and a low-friction risk check. No fake testimonials or dark patterns.</p>
+        </div>
+        <div class="proof-grid">
+          <article class="quote-card placeholder">
+            <p>“Add your first real customer testimonial here after the beta. Keep it honest, specific, and permission-based.”</p>
+            <footer>— Beta customer, with consent</footer>
+          </article>
+          <article class="quote-card">
+            <p>Our privacy-first approach: we do not need to store your family safe word, we do not ask for bank passwords, and we do not guarantee fraud prevention. We help your family reduce risk with better verification habits.</p>
+            <footer>KinProof safety standard</footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Questions families ask first.</h2>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>Do you clone our voices?</summary>
+            <p>Our recommended model does not require cloning customer voices. We can use a consent-based educational demo to explain the risk without creating risky audio files of your family. If a live demo is ever offered, it should require explicit consent and should not be stored.</p>
+          </details>
+          <details>
+            <summary>Is this only for AI voice scams?</summary>
+            <p>No. The plan also helps with fake bank calls, government impersonation, tech-support scams, romance/confidence scams, gift card scams, and urgent money requests.</p>
+          </details>
+          <details>
+            <summary>Can you guarantee my parent will not be scammed?</summary>
+            <p>No one can honestly guarantee that. We help reduce risk by creating a clear family verification process, reducing unwanted calls, and teaching practical red flags.</p>
+          </details>
+          <details>
+            <summary>Should my parent be on the Zoom?</summary>
+            <p>Ideally yes. The best session includes the adult child and the older loved one together. If that is not possible, we can prepare you to walk them through the plan.</p>
+          </details>
+          <details>
+            <summary>What if they have a landline?</summary>
+            <p>We can still create the safe-word and callback plan. Depending on their carrier, we may also recommend call-blocking options or a trusted contact routine.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container final-cta">
+        <h2>Give your loved one one sentence that can save thousands.</h2>
+        <p>“What’s our family safe word?” is simple, memorable, and powerful. Let’s set up the full plan before the next suspicious call.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#risk-check">Start the free risk check</a>
+          <a class="btn btn-secondary" href="mailto:jasonm@coaibakersfield.com?subject=KinProof%20Question">Ask a question</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="#top"><span class="logo" aria-hidden="true"><img src="brand/kinproof-icon.svg" alt="" /></span><span>KinProof</span></a>
+        <p style="margin-top:10px;">Education and setup support only. Not legal, financial, banking, law-enforcement, or emergency-response advice.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes">FTC guidance</a>
+        <a href="https://www.ic3.gov/">FBI IC3</a>
+        <a href="mailto:jasonm@coaibakersfield.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="sticky-mobile" aria-label="Mobile quick actions">
+    <a class="btn btn-primary" href="#risk-check">Risk check</a>
+    <a class="btn btn-secondary" href="#pricing">Pricing</a>
+  </div>
+
+  <script>
+    // LIVE LAUNCH CONFIG
+    // 1. Create Square Payment Links for each package.
+    // 2. Create a Google Calendar Appointment Schedule under jasonm@coaibakersfield.com.
+    // 3. Replace the placeholder URLs below.
+    const SQUARE_LINKS = {
+      family: 'https://square.link/u/REPLACE-KINPROOF-FAMILY-129',
+      phone: 'https://square.link/u/REPLACE-PHONE-LOCKDOWN-199',
+      privacy: 'https://square.link/u/REPLACE-PRIVACY-CLEANUP-399'
+    };
+    const GOOGLE_APPOINTMENT_LINK = 'https://calendar.google.com/calendar/u/0/appointments/schedules/REPLACE-WITH-JASONM-BOOKING-LINK';
+    const CONTACT_EMAIL = 'jasonm@coaibakersfield.com';
+
+    const state = {};
+    let currentStep = 1;
+    const totalSteps = 5;
+    const steps = [...document.querySelectorAll('.step')];
+    const stepLabel = document.getElementById('stepLabel');
+    const progressBar = document.getElementById('progressBar');
+    const backBtn = document.getElementById('backBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const resultBox = document.getElementById('resultBox');
+
+    function updateStep() {
+      steps.forEach(step => step.classList.toggle('active', Number(step.dataset.step) === currentStep));
+      stepLabel.textContent = `Step ${currentStep} of ${totalSteps}`;
+      progressBar.style.width = `${(currentStep / totalSteps) * 100}%`;
+      backBtn.style.visibility = currentStep === 1 ? 'hidden' : 'visible';
+      nextBtn.textContent = currentStep === totalSteps ? 'Get my recommendation' : 'Next';
+    }
+
+    function selectOption(button) {
+      const group = button.closest('.options');
+      const key = group.dataset.key;
+      state[key] = button.dataset.value;
+      group.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected'));
+      button.classList.add('selected');
+      if (currentStep < totalSteps) {
+        setTimeout(() => { currentStep += 1; updateStep(); }, 150);
+      }
+    }
+
+    document.querySelectorAll('.option').forEach(button => {
+      button.addEventListener('click', () => selectOption(button));
+    });
+
+    backBtn.addEventListener('click', () => {
+      if (currentStep > 1) { currentStep -= 1; updateStep(); }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (currentStep < totalSteps) {
+        currentStep += 1;
+        updateStep();
+        return;
+      }
+      showRecommendation();
+    });
+
+    function recommendedPackage() {
+      const worry = state.worry || '';
+      const phone = state.phone || '';
+      const safe = state.safeWord || '';
+      if (worry === 'All of the above' || worry === 'Tech support scam' || phone === 'Landline') return 'Phone Lockdown';
+      if (safe === 'Yes' && phone !== 'Not sure') return 'KinProof Family Plan';
+      return 'Phone Lockdown';
+    }
+
+    function showRecommendation() {
+      const firstName = document.getElementById('firstName').value.trim() || 'there';
+      const email = document.getElementById('email').value.trim();
+      const preferred = document.getElementById('preferred').value;
+      const zip = document.getElementById('zip').value.trim();
+      const notes = document.getElementById('notes').value.trim();
+      const pkg = recommendedPackage();
+      const summary = [
+        `Protecting: ${state.protecting || 'Not answered'}`,
+        `Biggest worry: ${state.worry || 'Not answered'}`,
+        `Safe word status: ${state.safeWord || 'Not answered'}`,
+        `Phone: ${state.phone || 'Not answered'}`,
+        `Preferred timing: ${preferred}`,
+        `ZIP: ${zip || 'Not provided'}`,
+        `Notes: ${notes || 'None'}`
+      ];
+
+      resultBox.innerHTML = `
+        <h4>${firstName}, we recommend: ${pkg}</h4>
+        <p>This gives your family the fastest path to a safe word, callback rule, and practical phone protections.</p>
+        <ul>
+          <li>Bring the adult child and older loved one if possible.</li>
+          <li>Do not send your safe word by email or text.</li>
+          <li>Keep the printed plan near the phone after the session.</li>
+        </ul>
+        <div class="hero-ctas" style="margin-top:16px;">
+          <a class="btn btn-primary" href="${buildMailto(pkg, firstName, email, summary)}">Send my request</a>
+          <a class="btn btn-secondary" href="#pricing">Compare packages</a>
+        </div>
+      `;
+      resultBox.classList.add('show');
+    }
+
+    function buildMailto(pkg, firstName, email, summary) {
+      const subject = encodeURIComponent(`KinProof request: ${pkg}`);
+      const body = encodeURIComponent(`Hi KinProof,\n\nMy name is ${firstName}. I would like help with a ${pkg} setup.\n\nEmail: ${email || 'Not provided'}\n\nRisk check summary:\n- ${summary.join('\n- ')}\n\nPlease send booking options.\n`);
+      return `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    }
+
+    function goToSquare(packageKey) {
+      const url = SQUARE_LINKS[packageKey];
+      if (!url || url.includes('REPLACE-')) {
+        const packageName = packageKey === 'family' ? 'KinProof Family Plan' : packageKey === 'phone' ? 'Phone Lockdown' : 'Privacy Cleanup';
+        const subject = encodeURIComponent(`Ready to book: ${packageName}`);
+        const body = encodeURIComponent(`Hi Jason,
+
+I am ready to book the ${packageName} package. Please send me the Square payment link and Google Calendar booking link.
+
+Thank you.`);
+        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+        return;
+      }
+      window.location.href = url;
+    }
+
+    function goToCalendar() {
+      if (!GOOGLE_APPOINTMENT_LINK || GOOGLE_APPOINTMENT_LINK.includes('REPLACE-')) {
+        const subject = encodeURIComponent('I paid and need to book my KinProof session');
+        const body = encodeURIComponent(`Hi Jason,\n\nI paid for my KinProof session and need your Google Calendar booking link.\n\nThank you.`);
+        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+        return;
+      }
+      window.location.href = GOOGLE_APPOINTMENT_LINK;
+    }
+
+    document.querySelectorAll('a[href="#pay-family"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goToSquare('family'); }));
+    document.querySelectorAll('a[href="#pay-phone"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goToSquare('phone'); }));
+    document.querySelectorAll('a[href="#pay-privacy"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goToSquare('privacy'); }));
+    document.querySelectorAll('a[href="#book-calendar"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goToCalendar(); }));
+
+    updateStep();
+  </script>
+</body>
+</html>

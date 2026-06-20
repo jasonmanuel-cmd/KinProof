@@ -1,0 +1,26 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KinProof icon">
+  <defs>
+    <linearGradient id="shieldGrad" x1="118" y1="45" x2="389" y2="443" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2D9C8C"/>
+      <stop offset="1" stop-color="#17786B"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="203" y1="131" x2="311" y2="338" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE1A3"/>
+      <stop offset="1" stop-color="#F5B84B"/>
+    </linearGradient>
+    <filter id="shadow" x="55" y="30" width="402" height="442" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="26" stdDeviation="24" flood-color="#18324F" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#FFF7EC"/>
+  <g filter="url(#shadow)">
+    <path d="M256 44L407 98V208C407 302 349 378 256 416C163 378 105 302 105 208V98L256 44Z" fill="url(#shieldGrad)"/>
+    <path d="M256 73L379 117V209C379 284 334 348 256 383C178 348 133 284 133 209V117L256 73Z" stroke="white" stroke-opacity="0.45" stroke-width="10"/>
+  </g>
+  <rect x="190" y="126" width="132" height="205" rx="36" fill="white"/>
+  <rect x="207" y="149" width="98" height="132" rx="22" fill="#ECFBF7"/>
+  <circle cx="256" cy="305" r="11" fill="#18324F" fill-opacity="0.22"/>
+  <path d="M233 203C233 188.1 245.1 176 260 176C274.9 176 287 188.1 287 203C287 232 256 245 256 245C256 245 233 232 233 203Z" fill="url(#goldGrad)"/>
+  <circle cx="260" cy="203" r="10" fill="#FFF7EC"/>
+  <path d="M218 265L245 292L303 234" stroke="#17786B" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

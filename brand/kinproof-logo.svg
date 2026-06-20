@@ -1,0 +1,39 @@
+<svg width="1200" height="420" viewBox="0 0 1200 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">KinProof logo</title>
+  <desc id="desc">A warm navy, teal, and gold logo with a protective shield, phone, heart, and checkmark next to the KinProof wordmark.</desc>
+  <defs>
+    <linearGradient id="shieldGrad" x1="86" y1="39" x2="305" y2="337" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2D9C8C"/>
+      <stop offset="1" stop-color="#17786B"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="148" y1="101" x2="250" y2="272" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE1A3"/>
+      <stop offset="1" stop-color="#F5B84B"/>
+    </linearGradient>
+    <filter id="shadow" x="28" y="18" width="330" height="370" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="24" stdDeviation="22" flood-color="#18324F" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="420" rx="54" fill="#FFF7EC"/>
+
+  <g filter="url(#shadow)">
+    <path d="M193 42L317 86V178C317 254 269 317 193 347C117 317 69 254 69 178V86L193 42Z" fill="url(#shieldGrad)"/>
+    <path d="M193 65L294 101V179C294 239 257 291 193 319C129 291 92 239 92 179V101L193 65Z" stroke="white" stroke-opacity="0.45" stroke-width="8"/>
+  </g>
+
+  <g>
+    <rect x="138" y="101" width="110" height="170" rx="30" fill="#FFFFFF"/>
+    <rect x="151" y="119" width="84" height="112" rx="18" fill="#ECFBF7"/>
+    <circle cx="193" cy="247" r="9" fill="#18324F" fill-opacity="0.22"/>
+    <path d="M174 164C174 151.85 183.85 142 196 142C208.15 142 218 151.85 218 164C218 188 193 198 193 198C193 198 174 188 174 164Z" fill="url(#goldGrad)"/>
+    <circle cx="196" cy="164" r="9" fill="#FFF7EC"/>
+    <path d="M162 214L183 235L229 189" stroke="#17786B" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <g>
+    <text x="388" y="191" fill="#18324F" font-family="Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Arial, sans-serif" font-size="98" font-weight="900" letter-spacing="-5">KinProof</text>
+    <text x="393" y="252" fill="#2D9C8C" font-family="Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Arial, sans-serif" font-size="35" font-weight="800" letter-spacing="-.7">Trust the code. Protect the call.</text>
+    <text x="393" y="305" fill="#617080" font-family="Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Arial, sans-serif" font-size="24" font-weight="650">Family scam protection for parents &amp; grandparents</text>
+  </g>
+</svg>
