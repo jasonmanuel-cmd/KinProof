@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Family Scam Protection Plan | KinProof</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="brand/kinproof-icon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --navy: #18324f;
+      --teal-dark: #17786b;
+      --gold: #f5b84b;
+      --rose: #e97979;
+      --ink: #18212b;
+      --muted: #617080;
+      --line: rgba(24, 50, 79, 0.13);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: #fff;
+      line-height: 1.5;
+      padding: 0;
+    }
+    .page {
+      max-width: 8.5in;
+      margin: 0 auto;
+      padding: 0.6in;
+    }
+    @media print {
+      body { padding: 0; }
+      .page { padding: 0.4in; max-width: 100%; }
+      .no-print { display: none; }
+    }
+    .header {
+      text-align: center;
+      border-bottom: 3px solid var(--navy);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    .header h1 {
+      color: var(--navy);
+      font-size: 1.8rem;
+      letter-spacing: -0.03em;
+      margin-bottom: 4px;
+    }
+    .header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .section {
+      margin-bottom: 22px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .section h2 {
+      color: var(--teal-dark);
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section h2 .num {
+      background: var(--navy);
+      color: white;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      font-size: 0.85rem;
+      flex: none;
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+    .field {
+      border-bottom: 1.5px solid var(--line);
+      min-height: 28px;
+      padding: 4px 0;
+    }
+    .field-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .safe-word-box {
+      background: #effbf8;
+      border: 2px solid var(--teal-dark);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      margin: 10px 0;
+    }
+    .safe-word-box .label {
+      font-size: 0.85rem;
+      color: var(--teal-dark);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .safe-word-box .word {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-top: 4px;
+      min-height: 36px;
+    }
+    .steps-list {
+      list-style: none;
+      counter-reset: step;
+    }
+    .steps-list li {
+      counter-increment: step;
+      padding: 8px 0 8px 38px;
+      position: relative;
+      border-bottom: 1px solid var(--line);
+    }
+    .steps-list li:last-child { border-bottom: 0; }
+    .steps-list li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 26px;
+      height: 26px;
+      background: var(--navy);
+      color: white;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.85rem;
+    }
+    .emergency-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .emergency-card {
+      background: #fff8ed;
+      border: 1px solid #f3d5a3;
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .emergency-card b { display: block; color: var(--navy); margin-bottom: 4px; }
+    .emergency-card span { color: var(--muted); font-size: 0.9rem; }
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .print-btn {
+      display: inline-block;
+      background: var(--navy);
+      color: white;
+      border: 0;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 1rem;
+      margin-top: 16px;
+    }
+    .print-btn:hover { background: #254e6b; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="no-print" style="text-align:center;margin-bottom:20px;">
+      <button class="print-btn" onclick="window.print()">🖨️ Print this plan</button>
+      <p style="margin-top:10px;color:var(--muted);font-size:0.9rem;">Tip: Save as PDF by choosing "Save as PDF" in your print dialog.</p>
+    </div>
+
+    <div class="header">
+      <h1>My Family Scam Protection Plan</h1>
+      <p>Created with KinProof — Trust the code. Protect the call.</p>
+    </div>
+
+    <div class="section">
+      <h2><span class="num">1</span> Family information</h2>
+      <div class="field-row">
+        <div class="field"><div class="field-label">Protected person</div></div>
+        <div class="field"><div class="field-label">Phone type</div></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><div class="field-label">Emergency contact (you)</div></div>
+        <div class="field"><div class="field-label">Phone number</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2><span class="num">2</span> Our family safe word</h2>
+      <div class="safe-word-box">
+        <div class="label">Do not share this except in a real emergency</div>
+        <div class="word">________________________</div>
+      </div>
+      <p style="font-size:0.9rem;color:var(--muted);margin-top:8px;">If someone claiming to be family cannot say this word — <strong>hang up immediately</strong>.</p>
+    </div>
+
+    <div class="section">
+      <h2><span class="num">3</span> When in doubt, follow these steps</h2>
+      <ol class="steps-list">
+        <li><strong>Stay calm.</strong> Scammers create panic on purpose. You have time to think.</li>
+        <li><strong>Ask for the safe word.</strong> If they cannot say it, end the call.</li>
+        <li><strong>Hang up.</strong> Do not stay on the line trying to figure it out.</li>
+        <li><strong>Call back.</strong> Use the saved contact number — never a number the caller gives you.</li>
+        <li><strong>Never pay from pressure.</strong> No gift cards, crypto, wires, or bank transfers from an urgent call.</li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <h2><span class="num">4</span> Emergency contacts</h2>
+      <div class="emergency-grid">
+        <div class="emergency-card">
+          <b>Your contact</b>
+          <span>Name: _______________<br/>Phone: _______________</span>
+        </div>
+        <div class="emergency-card">
+          <b>Backup contact</b>
+          <span>Name: _______________<br/>Phone: _______________</span>
+        </div>
+        <div class="emergency-card">
+          <b>Bank fraud department</b>
+          <span>Phone: _______________<br/>Account #: _______________</span>
+        </div>
+        <div class="emergency-card">
+          <b>Report fraud</b>
+          <span>FBI IC3: ic3.gov<br/>FTC: reportfraud.ftc.gov</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2><span class="num">5</span> Phone safety checklist</h2>
+      <ul style="padding-left:20px;color:var(--ink);">
+        <li>✓ Enable spam-call filtering (iPhone: Settings → Phone → Silence Unknown Callers / Android: Caller ID & spam)</li>
+        <li>✓ Add family members to favorites/contacts</li>
+        <li>✓ Set up voicemail so unknown calls go to voicemail</li>
+        <li>✓ Do not answer numbers you do not recognize</li>
+        <li>✓ Register at DoNotCall.gov</li>
+        <li>✓ Review privacy settings on social media</li>
+      </ul>
+    </div>
+
+    <div class="footer-note">
+      <p>Remember: The voice is not the proof. Your family code is.</p>
+      <p style="margin-top:6px;">KinProof — kinproof.com — Trust the code. Protect the call.</p>
+    </div>
+  </div>
+</body>
+</html>

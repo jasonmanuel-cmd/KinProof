@@ -1,25 +1,26 @@
-# KinProof Landing Page
+# KinProof Website
 
-A warm, high-converting, ethical landing page/funnel for **KinProof** — a service that helps families protect older loved ones from AI voice scams, grandparent scams, fake bank calls, and tech-support fraud.
+A warm, high-converting, ethical landing page/funnel for **KinProof** — a service that helps families protect older loved ones from AI voice scams, fake bank calls, and tech-support fraud.
 
 ## Files
 
-- `index.html` — complete standalone website with inline CSS and JavaScript.
-- `brand/kinproof-logo.svg` — primary vector logo.
-- `brand/kinproof-logo.png` — primary PNG logo.
-- `brand/kinproof-icon.svg` — icon/favicon vector mark.
-- `brand/kinproof-icon.png` — icon PNG for profiles/payment pages.
-- `brand/brand-guide.md` — name, slogan, colors, and messaging guide.
+- `index.html` — complete standalone landing page with inline CSS and JavaScript
+- `privacy.html` — Privacy Policy page
+- `terms.html` — Terms of Service page
+- `family-plan.html` — Printable Family Scam Protection Plan (for session deliverables)
+- `brand/kinproof-logo.svg` — primary vector logo
+- `brand/kinproof-logo.png` — primary PNG logo
+- `brand/kinproof-icon.svg` — icon/favicon vector mark
+- `brand/kinproof-icon.png` — icon PNG for profiles/payment pages
+- `brand/brand-guide.md` — name, slogan, colors, and messaging guide
 
 ## Current funnel setup
 
-The site is now wired for this flow:
-
-1. Visitor completes the free family risk check.
-2. Visitor chooses/reviews the recommended package.
-3. Visitor pays securely through **Square Payment Links**.
-4. Visitor books a KinProof session through **Jason's Google Calendar Appointment Schedule** under `jasonm@coaibakersfield.com`.
-5. Visitor receives prep checklist and Zoom/session details.
+1. Visitor completes the free family risk check
+2. Visitor chooses/reviews the recommended package
+3. Visitor pays securely through **Square Payment Links**
+4. Visitor books a KinProof session through **Jason's Google Calendar Appointment Schedule**
+5. Visitor receives prep checklist and Zoom/session details
 
 ## What you need to replace before going live
 
@@ -36,6 +37,9 @@ const GOOGLE_APPOINTMENT_LINK = 'https://calendar.google.com/calendar/u/0/appoin
 
 Replace each placeholder with your real live links.
 
+Also replace the GA4 placeholder:
+- Search for `G-XXXXXXXXXX` and replace with your real Google Analytics 4 Measurement ID
+
 ## Square setup
 
 Create three Square Payment Links:
@@ -47,28 +51,20 @@ Create three Square Payment Links:
 Recommended Square settings:
 
 - Collect customer name, email, and phone number.
-- Add a note/custom field: “Who are we helping protect?”
+- Add a note/custom field: "Who are we helping protect?"
 - Add refund policy text.
 - In the Square confirmation message, include the Google Calendar booking link.
-- If Square allows a post-payment redirect/confirmation button, send buyers to Jason’s Google Calendar Appointment Schedule.
+- If Square allows a post-payment redirect/confirmation button, send buyers to Jason's Google Calendar Appointment Schedule.
 
-## Google Calendar setup under jasonm@coaibakersfield.com
+## Google Calendar setup
 
-In Google Calendar:
-
-1. Log into `jasonm@coaibakersfield.com`.
+1. Log into your Google account.
 2. Click **Create** → **Appointment schedule**.
 3. Name it: `KinProof Setup`.
-4. Duration: `30 minutes` for standard sessions. Optional: create 45 or 60 minute schedules for larger packages.
+4. Duration: `30 minutes`.
 5. Add buffer time: 10–15 minutes.
 6. Add location: Zoom or Google Meet.
-7. Add booking form fields:
-   - Name
-   - Email
-   - Phone
-   - Package purchased
-   - Parent/grandparent phone type: iPhone, Android, landline, not sure
-   - Anything we should know?
+7. Add booking form fields: Name, Email, Phone, Package purchased, Phone type, Notes.
 8. Copy the public appointment schedule link.
 9. Paste it into `GOOGLE_APPOINTMENT_LINK` in `index.html`.
 
@@ -76,14 +72,19 @@ In Google Calendar:
 
 - Warm trust-based hero section
 - 60-second interactive family risk check funnel
+- Kickstarter pre-launch email capture
 - Ethical conversion psychology: empathy, clarity, safety, low-friction next step
 - Square-ready package/pricing section
 - Google Calendar booking flow section
 - 30-minute session timeline
 - FAQ
 - Mobile sticky CTA
+- Cookie consent banner
 - Privacy-first trust language
 - FTC/FBI resource links
+- Printable Family Protection Plan (family-plan.html)
+- Privacy Policy + Terms of Service pages
+- Google Analytics 4 placeholder (needs real ID)
 
 ## Compliance note
 

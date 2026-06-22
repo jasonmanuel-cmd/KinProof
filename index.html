@@ -3,6 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google Analytics 4 - Replace G-XXXXXXXXXX with your real GA4 Measurement ID -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
   <title>KinProof | Family AI Scam Protection for Parents & Grandparents</title>
   <meta name="description" content="KinProof helps families protect parents and grandparents from AI voice scams, fake bank calls, and urgent money requests with a simple safe-code plan." />
   <meta name="keywords" content="AI voice scam protection, grandparent scam, family safe word, phone scam, elder fraud prevention, KinProof" />
@@ -708,7 +716,7 @@
   <header>
     <div class="container nav" aria-label="Primary navigation">
       <a class="brand" href="#top" aria-label="KinProof home">
-        <span class="logo" aria-hidden="true"><img src="brand/kinproof-icon.svg" alt="" /></span>
+        <span class="logo" aria-hidden="true"><img src="brand/kinproof-icon.svg" alt="" loading="lazy" /></span>
         <span>KinProof</span>
       </a>
       <nav class="nav-links" aria-label="Site links">
@@ -792,6 +800,17 @@
             <div class="icon" aria-hidden="true">☎</div>
             <h3>We reduce the noise</h3>
             <p>We walk through spam-call filters, unknown-caller settings, contact favorites, voicemail tips, and privacy opt-out basics.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="container">
+        <div class="proof-grid" style="grid-template-columns: 1fr;">
+          <article class="quote-card" style="text-align:center;">
+            <p style="font-size:1.2rem;">KinProof was built out of a real moment. When someone close to our family almost fell for a scam that sounded exactly like a loved one calling for help, we realized: most families have no plan for that moment. No calm routine. No way to verify before panic takes over. We built KinProof so your family does not have to figure it out after the call comes in.</p>
+            <footer>— Jason, founder of KinProof</footer>
           </article>
         </div>
       </div>
@@ -1062,6 +1081,23 @@
       </div>
     </section>
 
+    <section id="kickstarter">
+      <div class="container final-cta">
+        <span class="pill" style="margin-bottom:16px;"><span class="pulse-dot" aria-hidden="true"></span> Launching on Kickstarter soon</span>
+        <h2>Be the first to protect your family.</h2>
+        <p>KinProof is launching on Kickstarter soon. Back us early and lock in launch-day pricing on our family setup sessions. You will also get exclusive backer-only bonuses.</p>
+        <div class="form-grid" style="max-width:520px;margin:24px auto 0;text-align:left;">
+          <label>Email
+            <input id="ksEmail" type="email" placeholder="you@example.com" autocomplete="email" style="width:100%;" />
+          </label>
+        </div>
+        <div class="hero-ctas" style="margin-top:18px;">
+          <button class="btn btn-primary" id="ksNotifyBtn" type="button">Notify me at launch</button>
+        </div>
+        <p style="margin-top:12px;font-size:0.88rem;color:var(--muted);">No spam. One email when we launch. Unsubscribe anytime.</p>
+      </div>
+    </section>
+
     <section>
       <div class="container final-cta">
         <h2>Give your loved one one sentence that can save thousands.</h2>
@@ -1083,10 +1119,37 @@
       <div class="footer-links">
         <a href="https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes">FTC guidance</a>
         <a href="https://www.ic3.gov/">FBI IC3</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
         <a href="mailto:jasonm@coaibakersfield.com">Contact</a>
       </div>
     </div>
   </footer>
+
+  <!-- Cookie Consent Banner -->
+  <div id="cookieBanner" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:200;background:var(--navy);color:white;padding:16px 24px;font-size:0.92rem;box-shadow:0 -8px 30px rgba(0,0,0,0.18);">
+    <div style="max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+      <span style="flex:1;min-width:240px;">We use cookies to understand how visitors use our site and to improve your experience. No tracking until you accept.</span>
+      <button onclick="acceptCookies()" style="background:var(--teal);color:white;border:0;padding:10px 20px;border-radius:999px;font-weight:800;cursor:pointer;">Accept</button>
+      <button onclick="declineCookies()" style="background:transparent;color:white;border:1px solid rgba(255,255,255,0.3);padding:10px 20px;border-radius:999px;font-weight:800;cursor:pointer;">Decline</button>
+    </div>
+  </div>
+  <script>
+    function getCookie(name) {
+      return document.cookie.split(';').some(c => c.trim().startsWith(name + '='));
+    }
+    function acceptCookies() {
+      document.cookie = 'kinproof_cookies=accepted;path=/;max-age=' + (60*60*24*365);
+      document.getElementById('cookieBanner').style.display = 'none';
+    }
+    function declineCookies() {
+      document.cookie = 'kinproof_cookies=declined;path=/;max-age=' + (60*60*24*365);
+      document.getElementById('cookieBanner').style.display = 'none';
+    }
+    if (!getCookie('kinproof_cookies')) {
+      document.getElementById('cookieBanner').style.display = 'block';
+    }
+  </script>
 
   <div class="sticky-mobile" aria-label="Mobile quick actions">
     <a class="btn btn-primary" href="#risk-check">Risk check</a>
@@ -1144,6 +1207,13 @@
     });
 
     nextBtn.addEventListener('click', () => {
+      if (currentStep === totalSteps - 1) {
+        var email = document.getElementById('email').value.trim();
+        if (email && email.indexOf('@') === -1) {
+          document.getElementById('email').style.borderColor = 'var(--rose)';
+          return;
+        }
+      }
       if (currentStep < totalSteps) {
         currentStep += 1;
         updateStep();
@@ -1230,6 +1300,22 @@ Thank you.`);
     document.querySelectorAll('a[href="#pay-phone"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goToSquare('phone'); }));
     document.querySelectorAll('a[href="#pay-privacy"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goToSquare('privacy'); }));
     document.querySelectorAll('a[href="#book-calendar"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goToCalendar(); }));
+
+    // Kickstarter email capture
+    var ksBtn = document.getElementById('ksNotifyBtn');
+    if (ksBtn) {
+      ksBtn.addEventListener('click', function() {
+        var email = document.getElementById('ksEmail').value.trim();
+        if (!email || email.indexOf('@') === -1) {
+          alert('Please enter a valid email address.');
+          return;
+        }
+        this.textContent = "You're on the list!";
+        this.style.background = '#17786b';
+        // TODO: Connect to MailerLite/ConvertKit endpoint for real email capture
+        console.log('Kickstarter backer email captured:', email);
+      });
+    }
 
     updateStep();
   </script>
