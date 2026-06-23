@@ -8,6 +8,7 @@ A warm, high-converting, ethical landing page/funnel for **KinProof** — a serv
 - `privacy.html` — Privacy Policy page
 - `terms.html` — Terms of Service page
 - `family-plan.html` — Printable Family Scam Protection Plan (for session deliverables)
+- `thank-you.html` — Post-purchase thank you page
 - `brand/kinproof-logo.svg` — primary vector logo
 - `brand/kinproof-logo.png` — primary PNG logo
 - `brand/kinproof-icon.svg` — icon/favicon vector mark

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thank You! | KinProof</title>
+  <meta name="description" content="Thank you for choosing KinProof. Here's what happens next." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="brand/kinproof-icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#18324f" />
+  <style>
+    :root {
+      --navy: #18324f;
+      --navy-2: #254764;
+      --cream: #fff7ec;
+      --cream-2: #fffaf3;
+      --paper: #ffffff;
+      --teal: #2d9c8c;
+      --teal-dark: #17786b;
+      --gold: #f5b84b;
+      --rose: #e97979;
+      --ink: #18212b;
+      --muted: #617080;
+      --line: rgba(24, 50, 79, 0.13);
+      --shadow: 0 24px 70px rgba(24, 50, 79, 0.16);
+      --soft-shadow: 0 14px 38px rgba(24, 50, 79, 0.09);
+      --radius-xl: 34px;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --max: 900px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(245, 184, 75, 0.25), transparent 32rem),
+        radial-gradient(circle at 85% 12%, rgba(45, 156, 140, 0.17), transparent 28rem),
+        linear-gradient(180deg, #fff8ee 0%, #fffdf8 42%, #f4fbf9 100%);
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    img, svg { max-width: 100%; display: block; }
+
+    .container { width: min(var(--max), calc(100% - 36px)); margin: 0 auto; }
+
+    .success-card {
+      background: white;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      padding: clamp(32px, 6vw, 60px);
+      text-align: center;
+      margin: 48px auto;
+      max-width: 720px;
+    }
+
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      display: grid;
+      place-items: center;
+      margin: 0 auto 24px;
+      box-shadow: 0 16px 30px rgba(45, 156, 140, 0.25);
+      color: white;
+      font-size: 2.4rem;
+      font-weight: 900;
+    }
+
+    h1 {
+      color: var(--navy);
+      font-size: clamp(2rem, 5vw, 3rem);
+      letter-spacing: -0.04em;
+      margin: 0 0 12px;
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.15rem;
+      margin: 0 0 32px;
+    }
+
+    .next-steps {
+      text-align: left;
+      display: grid;
+      gap: 16px;
+      margin: 32px 0;
+    }
+
+    .step {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 18px;
+      background: #f5fffc;
+      border: 1px solid rgba(45, 156, 140, 0.18);
+      border-radius: var(--radius-md);
+    }
+
+    .step-num {
+      flex: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    .step-content h3 {
+      margin: 0 0 4px;
+      color: var(--navy);
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .step-content p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .step-content a {
+      color: var(--teal-dark);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .step-content a:hover {
+      color: var(--navy);
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, var(--navy), #254e6b);
+      color: white;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-top: 32px;
+    }
+
+    .cta-box h3 {
+      color: white;
+      margin: 0 0 8px;
+      font-size: 1.3rem;
+      letter-spacing: -0.03em;
+    }
+
+    .cta-box p {
+      color: rgba(255,255,255,0.82);
+      margin: 0 0 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 24px;
+      font-weight: 850;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      min-height: 48px;
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      color: white;
+      box-shadow: 0 16px 30px rgba(45, 156, 140, 0.25);
+    }
+
+    .btn-primary:hover { box-shadow: 0 20px 40px rgba(45, 156, 140, 0.32); }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+      box-shadow: 0 16px 30px rgba(245, 184, 75, 0.3);
+      font-weight: 900;
+    }
+
+    .btn-gold:hover { box-shadow: 0 20px 40px rgba(245, 184, 75, 0.4); }
+
+    .divider {
+      border: 0;
+      border-top: 1px solid var(--line);
+      margin: 28px 0;
+    }
+
+    .social-share {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--navy);
+      font-weight: 750;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+
+    .social-btn:hover { background: var(--cream); }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 24px;
+      color: var(--teal-dark);
+      font-weight: 750;
+      font-size: 0.95rem;
+    }
+
+    .back-link:hover { color: var(--navy); }
+
+    footer {
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+    footer a { color: var(--navy-2); font-weight: 700; }
+
+    @media (max-width: 640px) {
+      .success-card { padding: 24px; margin: 24px auto; }
+      .success-icon { width: 64px; height: 64px; font-size: 2rem; }
+      .cta-box { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="success-card">
+      <div class="success-icon">✓</div>
+      <h1>You're all set!</h1>
+      <p class="subtitle">Thank you for protecting your family. We'll be in touch within 24 hours to confirm your session.</p>
+
+      <div class="next-steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <h3>Check your email</h3>
+            <p>You'll receive a confirmation email with your session details and prep checklist within the next few minutes.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <h3>Book your session</h3>
+            <p>Use the link in your email to pick a time on our Google Calendar. Sessions are 30 minutes over Zoom.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <h3>Get your prep checklist</h3>
+            <p>We'll send you a simple checklist to have ready before the session — nothing complicated.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <h3>Join the Zoom & protect your family</h3>
+            <p>In 30 minutes, you'll have a family safe word, a callback rule, and a printable plan your loved one can keep by the phone.</p>
+          </div>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="cta-box">
+        <h3>Help us protect more families 🙏</h3>
+        <p>KinProof is launching on Kickstarter soon. Back us and help bring this protection to thousands of families — plus get launch-day pricing.</p>
+        <a class="btn btn-gold" href="index.html#kickstarter">Get early access on Kickstarter →</a>
+      </div>
+
+      <hr class="divider" />
+
+      <p style="color:var(--muted);margin:0 0 12px;font-size:0.95rem;">Know someone who'd benefit from KinProof? Share it:</p>
+      <div class="social-share">
+        <button class="social-btn" onclick="shareTwitter()">𝕏 Share on X</button>
+        <button class="social-btn" onclick="shareFacebook()">📘 Share on Facebook</button>
+        <button class="social-btn" onclick="shareEmail()">📧 Email a friend</button>
+      </div>
+
+      <a class="back-link" href="index.html">← Back to homepage</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>Questions? Email us at <a href="mailto:hello@kinproof.online">hello@kinproof.online</a></p>
+    <p style="margin-top:6px;">© 2026 KinProof — Trust the code. Protect the call.</p>
+  </footer>
+
+  <script>
+    // Track conversion for analytics
+    if (typeof gtag === 'function') {
+      gtag('event', 'purchase_complete', {
+        'event_category': 'conversion',
+        'event_label': 'kinproof_session_booked'
+      });
+    }
+
+    function shareTwitter() {
+      var url = encodeURIComponent('https://kinproof.online');
+      var text = encodeURIComponent('Just set up family scam protection with KinProof — a simple safe-word plan so AI voice scams can\'t fool our parents. Check it out:');
+      window.open('https://twitter.com/intent/tweet?text=' + text + '&url=' + url, '_blank', 'width=600,height=400');
+    }
+
+    function shareFacebook() {
+      var url = encodeURIComponent('https://kinproof.online');
+      window.open('https://www.facebook.com/sharer/sharer.php?u=' + url, '_blank', 'width=600,height=400');
+    }
+
+    function shareEmail() {
+      var subject = encodeURIComponent('Protect your family from AI scams');
+      var body = encodeURIComponent('Hey — I just found KinProof. It helps families set up a simple safe-word plan so scammers can\'t trick your parents with fake calls. Thought you might want to check it out: https://kinproof.online');
+      window.location.href = 'mailto:?subject=' + subject + '&body=' + body;
+    }
+  </script>
+</body>
+</html>
